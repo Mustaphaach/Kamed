@@ -1,11 +1,337 @@
-@import 'tailwindcss';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+/* Custom CSS for the landing page */
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
-@source '../**/*.blade.php';
-@source '../**/*.js';
-
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+/* Cinematic hero styling */
+.hero-video {
+    position: absolute;
+    top: 0px;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
 }
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: -1;
+}
+
+.gradient-text-glow {
+    background: linear-gradient(90deg, #f43f5e, #f97316, #3b82f6);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 20px rgba(244, 63, 94, 0.6);
+}
+
+/* Hero button */
+.btn-hero {
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    transition: all 0.3s ease;
+    border-radius: 3rem;
+}
+
+.btn-hero::before {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background: rgba(255, 255, 255, 0.15);
+    transition: all 0.4s ease;
+    z-index: 0;
+}
+
+.btn-hero:hover::before {
+    width: 100%;
+}
+
+/* Flip cards */
+.flip-card {
+    perspective: 1000px;
+}
+
+.flip-card-inner {
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+}
+
+.flip-card:hover .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+.flip-card-front, .flip-card-back {
+    backface-visibility: hidden;
+    border-radius: 1rem;
+}
+
+.flip-card-back {
+    transform: rotateY(180deg);
+}
+
+/* Scroll fade */
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: 1s ease-out;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Footer wave */
+.footer-wave {
+    background: linear-gradient(90deg, #f43f5e, #f97316, #3b82f6);
+    height: 6px;
+    animation: wave 2s infinite linear;
+}
+
+@keyframes wave {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+/* CAROUSEL STYLING */
+.carousel {
+    position: relative;
+    overflow: hidden;
+    padding: 2rem 0;
+    font-family: sans-serif;
+}
+
+.carousel--wrap {
+    display: flex;
+    transition: transform 0.1s ease;
+}
+
+.carousel--item {
+    flex: 0 0 auto;
+    width: 300px;
+    margin: 0 10px;
+    transition: transform 0.3s ease;
+}
+
+.carousel--item figure {
+    width: 100%;
+    display: block;
+    transition: transform 0.3s ease;
+    border-radius: 10px;
+}
+
+.carousel--progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: #ccc;
+}
+
+.carousel--progress-bar {
+    height: 100%;
+    background: #000;
+    transform-origin: left center;
+    transform: scaleX(0.2);
+}
+.carousel--button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.5);
+    border: none;
+    color: #fff;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    z-index: 10;
+    border-radius:0px 10px 10px 10px;
+}
+/* Slide images from left with bounce */
+@keyframes slideInBounce {
+  0% { transform: translateX(-80px) scale(0.8); opacity: 0; }
+  60% { transform: translateX(20px) scale(1.05); opacity: 1; }
+  100% { transform: translateX(0) scale(1); opacity: 1; }
+}
+
+/* Gentle floating loop */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Slide text up */
+@keyframes slideUp {
+  0% { transform: translateY(50px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+/* Fade-in effect */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Typing effect */
+.typing-effect {
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 3px solid #144686;
+  width: 0;
+  animation: typing 3s steps(40, end) forwards, blink 0.7s infinite;
+}
+@keyframes typing { from { width: 0; } to { width: 100%; } }
+@keyframes blink { 50% { border-color: transparent; } }
+
+/* Pulse for icons */
+@keyframes pulseSlow {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.1); opacity: 0.8; }
+}
+
+/* Classes */
+.animate-stagger { animation: slideInBounce 1.2s ease-out forwards, float 6s ease-in-out infinite; }
+.animate-slide-up { animation: slideUp 1.2s ease-out forwards; }
+.fade-in { animation: fadeIn 1.2s ease-out forwards; opacity: 0; }
+.animate-pulse-slow { animation: pulseSlow 3s infinite; }
+
+/* delays for stagger & fade */
+.delay-\[100ms\] { animation-delay: 0.1s; }
+.delay-\[300ms\] { animation-delay: 0.3s; }
+.delay-\[500ms\] { animation-delay: 0.5s; }
+.delay-\[700ms\] { animation-delay: 0.7s; }
+.delay-\[1200ms\] { animation-delay: 1.2s; }
+.delay-\[1500ms\] { animation-delay: 1.5s; }
+.delay-\[1800ms\] { animation-delay: 1.8s; }
+/*kamed-transport page*/
+/* Custom slider animations */
+@keyframes slideLeft {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+}
+
+.slider-container {
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.slider-track {
+    display: inline-flex;
+    animation: slideLeft 30s linear infinite;
+}
+
+.slider-track:hover {
+    animation-play-state: paused;
+}
+
+.slider-item {
+    flex-shrink: 0;
+    margin-right: 1rem;
+}
+
+/* Reverse animation for alternate sliders */
+@keyframes slideRight {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(0); }
+}
+
+.slider-reverse {
+    animation: slideRight 25s linear infinite;
+}
+
+/* Smooth transitions for dropdown */
+.filter-transition {
+    transition: all 0.3s ease-in-out;
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+}
+
+.filter-transition.show {
+    opacity: 1;
+    max-height: 400px;
+}
+
+/* Image slider styles */
+.image-slider {
+    position: relative;
+    overflow: hidden;
+}
+
+.image-slider-track {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+}
+
+.image-slider-slide {
+    min-width: 100%;
+    flex-shrink: 0;
+}
+
+.slider-nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(20, 69, 134, 0.8);
+    color: white;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+.slider-nav-btn:hover {
+    background: rgba(20, 69, 134, 1);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.slider-nav-btn.prev {
+    left: 10px;
+}
+
+.slider-nav-btn.next {
+    right: 10px;
+}
+
+.slider-indicators {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 10;
+}
+
+.slider-indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.slider-indicator.active {
+    background: white;
+    transform: scale(1.2);
+}
+/* End of custom slider animations */
